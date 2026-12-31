@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Little Surprise 🎁</title>
+    <style>
+      :root {
+        --ink: #35264b;
+        --pink: #ff78a8;
+        --purple: #8665df;
+        --cream: #fff8f1;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 15% 20%, #ffe1ec 0 12%, transparent 30%),
+          radial-gradient(circle at 85% 80%, #e4dcff 0 12%, transparent 32%),
+          linear-gradient(135deg, #fff8f1, #f8efff);
+      }
+      .sparkle {
+        position: fixed;
+        color: #d3a1cb;
+        font-size: 22px;
+        animation: float 5s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .sparkle:nth-child(1) {
+        top: 12%;
+        left: 12%;
+      }
+      .sparkle:nth-child(2) {
+        top: 20%;
+        right: 15%;
+        animation-delay: 1s;
+      }
+      .sparkle:nth-child(3) {
+        bottom: 14%;
+        left: 18%;
+        animation-delay: 2s;
+      }
+      .sparkle:nth-child(4) {
+        bottom: 20%;
+        right: 12%;
+        animation-delay: 1.5s;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-18px) rotate(18deg);
+        }
+      }
+      main {
+        width: min(92vw, 520px);
+        text-align: center;
+        padding: 34px 24px 38px;
+        border: 1px solid #ffffffc9;
+        border-radius: 30px;
+        background: #ffffffb8;
+        box-shadow: 0 22px 70px #7751a51c;
+        backdrop-filter: blur(12px);
+      }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: #9874c9;
+      }
+      h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(2.3rem, 8vw, 3.6rem);
+        margin: 12px 0 8px;
+      }
+      p {
+        line-height: 1.65;
+        color: #766981;
+      }
+      .gift-wrap {
+        margin: 28px auto 18px;
+        width: 190px;
+        height: 190px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        border: 0;
+        background: transparent;
+      }
+      .gift {
+        position: relative;
+        width: 132px;
+        height: 112px;
+        background: linear-gradient(135deg, #ff8eb4, #ed5e91);
+        border-radius: 9px 9px 15px 15px;
+        box-shadow:
+          0 13px 0 #d94c80,
+          0 22px 25px #c45c8a33;
+        transition: transform 0.25s;
+      }
+      .gift-wrap:hover .gift {
+        transform: translateY(-7px) rotate(-3deg);
+      }
+      .lid {
+        position: absolute;
+        width: 150px;
+        height: 27px;
+        left: -9px;
+        top: -20px;
+        border-radius: 8px;
+        background: #ffabc7;
+        box-shadow: 0 5px 0 #e96a9b;
+      }
+      .ribbon-v {
+        position: absolute;
+        height: 112px;
+        width: 23px;
+        left: 54px;
+        top: 0;
+        background: #ffe6a6;
+      }
+      .ribbon-h {
+        position: absolute;
+        height: 18px;
+        width: 132px;
+        top: 39px;
+        left: 0;
+        background: #ffe6a6;
+      }
+      .bow {
+        position: absolute;
+        top: -44px;
+        left: 48px;
+        width: 38px;
+        height: 28px;
+        border: 9px solid #ffe6a6;
+        border-radius: 80% 20% 80% 20%;
+        transform: rotate(-18deg);
+      }
+      .bow:after {
+        content: "";
+        position: absolute;
+        width: 38px;
+        height: 28px;
+        border: 9px solid #ffe6a6;
+        border-radius: 20% 80% 20% 80%;
+        left: 20px;
+        top: -5px;
+        transform: rotate(35deg);
+      }
+      button.action {
+        border: 0;
+        border-radius: 999px;
+        padding: 14px 24px;
+        color: white;
+        font-weight: 750;
+        font-size: 1rem;
+        cursor: pointer;
+        background: linear-gradient(110deg, var(--purple), var(--pink));
+        box-shadow: 0 8px 18px #9466ca40;
+        transition: transform 0.2s;
+      }
+      button.action:hover {
+        transform: translateY(-2px);
+      }
+      .message {
+        display: none;
+        margin: 24px auto 0;
+        padding: 20px;
+        border-radius: 20px;
+        background: #fff4f8;
+        animation: pop 0.45s ease both;
+      }
+      .message.show {
+        display: block;
+      }
+      .message h2 {
+        margin: 0 0 8px;
+        font-family: Georgia, serif;
+        font-size: 1.8rem;
+      }
+      .message p {
+        margin: 0;
+      }
+      .small {
+        font-size: 0.82rem;
+        margin-top: 22px;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.88);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .confetti {
+        position: fixed;
+        top: -15px;
+        width: 9px;
+        height: 14px;
+        border-radius: 2px;
+        animation: fall 2.5s linear forwards;
+        pointer-events: none;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0.2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sparkle">✦</div>
+    <div class="sparkle">✧</div>
+    <div class="sparkle">✦</div>
+    <div class="sparkle">✧</div>
+    <main>
+      <div class="eyebrow">A tiny corner of happiness</div>
+      <h1>Hey, Charis!</h1>
+      <p>There’s a little something waiting for you.<br />Go on… open it. ✨</p>
+      <button class="gift-wrap" id="gift" aria-label="Open the gift">
+        <span class="gift"
+          ><span class="lid"></span><span class="ribbon-v"></span
+          ><span class="ribbon-h"></span><span class="bow"></span
+        ></span>
+      </button>
+      <button class="action" id="openBtn">Open your surprise 🎁</button>
+      <section class="message" id="message" aria-live="polite">
+        <h2>Go to chruch! 💛</h2>
+        <p>Go and pray!!</p>
+      </section>
+      <p class="small">Made with a little sparkle ✨</p>
+    </main>
+    <script>
+      const message = document.getElementById("message");
+      function openGift() {
+        if (message.classList.contains("show")) return;
+        message.classList.add("show");
+        document.getElementById("openBtn").textContent = "Surprise opened ✨";
+        for (let i = 0; i < 65; i++) {
+          const piece = document.createElement("i");
+          piece.className = "confetti";
+          piece.style.left = Math.random() * 100 + "vw";
+          piece.style.background = ["#ff78a8", "#8665df", "#ffd166", "#7bd8c5"][
+            i % 4
+          ];
+          piece.style.animationDelay = Math.random() * 0.7 + "s";
+          piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 3300);
+        }
+      }
+      document.getElementById("gift").addEventListener("click", openGift);
+      document.getElementById("openBtn").addEventListener("click", openGift);
+    </script>
+  </body>
+</html>
